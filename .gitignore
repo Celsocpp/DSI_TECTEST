@@ -1,0 +1,46 @@
+
+# =========================
+# DATOS Y ANEXOS ORIGINALES
+# =========================
+Anexos/
+data/raw/
+
+# =========================
+# INFORMACIÓN SENSIBLE
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# =========================
+# LOGS Y TEMPORALES
+# =========================
+*.log
+*.tmp
+*.bak
+*.swp
+
+# =========================
+# SISTEMA OPERATIVO
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# EDITORES
+# =========================
+.idea/
