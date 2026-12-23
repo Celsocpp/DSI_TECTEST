@@ -1,0 +1,30 @@
+Salida de logs_sumary
+
+Primer registro DEBUG:
+UTC: 2026-10-17 02:09:31+00:00
+Colombia: 2026-10-16 21:09:31-05:00
+Mensaje: [worker-1] payload=FE-88612 paciente_id=********** nombre="************************" dx=***** valor=*******
+
+
+Primer registro INFO:
+UTC: 2026-10-17 01:50:02+00:00
+Colombia: 2026-10-16 20:50:02-05:00
+Mensaje: [scheduler] Disparando ejecucion programada bot_radicacion_eps run_id=8841
+
+
+Primer registro WARN:
+UTC: 2026-10-17 02:14:08+00:00
+Colombia: 2026-10-16 21:14:08-05:00
+Mensaje: [host-monitor] Uso de memoria en ec2-prod-rpa-03: 91% (14.6 GB / 16 GB)
+
+
+Primer registro ERROR:
+UTC: 2026-10-17 02:31:14+00:00
+Colombia: 2026-10-16 21:31:14-05:00
+Mensaje: [kernel] Out of memory: Killed process 20614 (python3) total-vm:15914208kB anon-rss:15502112kB
+
+
+Primer registro FATAL:
+UTC: 2026-10-17 03:02:49+00:00
+Colombia: 2026-10-16 22:02:49-05:00
+Mensaje: [supervisor] Maximo de reintentos alcanzado. Deteniendo bot_radicacion_eps run_id=8841
