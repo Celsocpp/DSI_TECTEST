@@ -1,0 +1,194 @@
+[Yo]Como pasar un archivo.log en un script de python
+
+[Agente]¡Claro! Para leer y procesar un archivo .log desde Python puedes utilizar open(). No necesitas instalar ninguna biblioteca adicional.
+1. Leer el archivo completo
+with open("bot.log", "r", encoding="utf-8") as archivo:
+    contenido = archivo.read()
+
+print(contenido)
+
+    open() abre el archivo.
+
+    "r" indica modo lectura (read).
+
+    encoding="utf-8" especifica la codificación.
+
+    read() obtiene todo el contenido.
+
+    with cierra automáticamente el archivo.
+
+2. Leer línea por línea (recomendado)
+
+Para analizar logs grandes es mejor procesarlos línea por línea.
+with open("bot.log", "r", encoding="utf-8") as archivo:
+    for linea in archivo:
+        print(linea.strip())
+
+strip() elimina los saltos de línea y espacios exteriores.
+3. Buscar errores en el log
+with open("bot.log", "r", encoding="utf-8") as archivo:
+    for numero, linea in enumerate(archivo, start=1):
+        if "ERROR" in linea:
+            print(f"Línea {numero}: {linea.strip()}")
+
+Esto identifica los registros que contienen ERROR y muestra su número de línea.
+4. Contar los niveles del log
+
+Este ejemplo es especialmente útil para tu prueba de DSI Factory:
+niveles = {
+    "DEBUG": 0,
+    "INFO": 0,
+    "WARN": 0,
+    "ERROR": 0,
+    "FATAL": 0
+}
+
+with open("bot.log", "r", encoding="utf-8") as archivo:
+    for linea in archivo:
+        for nivel in niveles:
+            if nivel in linea:
+                niveles[nivel] += 1
+
+for nivel, cantidad in niveles.items():
+    print(f"{nivel}: {cantidad}")
+
+Advertencia: este último ejemplo es didáctico. Para logs reales conviene identificar el nivel como un campo independiente, porque una línea podría contener más de una palabra de esos niveles.
+5. Leer archivos grandes sin cargar todo en memoria
+def procesar_log(ruta):
+    with open(ruta, "r", encoding="utf-8") as archivo:
+        for linea in archivo:
+            yield linea.strip()
+
+
+for linea in procesar_log("bot.log"):
+    print(linea)
+
+
+[yo] como meter el contenido en una tabla para filtrar
+
+Puedes hacerlo utilizando una lista de diccionarios (list[dict]) en Python. Es una forma muy práctica de convertir un .log en una tabla.
+
+Te muestro cómo hacerlo sin necesidad de instalar librerías.
+1. Supongamos que tienes este archivo bot.log
+2026-12-23 02:31:15 DEBUG Iniciando bot
+2026-12-23 02:31:20 INFO Conectando a base de datos
+2026-12-23 02:31:25 ERROR Error de conexion
+2026-12-23 02:32:00 WARN Reintentando conexion
+2026-12-23 02:32:10 FATAL Bot detenido
+2. Leer el archivo y almacenar los registros en una tabla
+tabla = []
+
+with open("bot.log", "r", encoding="utf-8") as archivo:
+
+    for linea in archivo:
+
+        partes = linea.strip().split(" ", 3)
+
+        if len(partes) == 5:
+
+            registro = {
+                "fecha": partes[0],
+                "hora": partes[1],
+                "nivel": partes[2],
+                "quien": partes[3]
+
+            }
+
+            tabla.append(registro)
+
+
+for fila in tabla:
+    print(fila)
+
+Aquí sucede lo siguiente:
+
+    tabla = []: creas una lista vacía.
+
+    split(" ", 3): divides cada línea en cuatro partes.
+
+    Creas un diccionario con los campos.
+
+    append(): introduces cada registro en la lista.
+
+3. Visualizarlo como tabla
+
+Puedes utilizar tabulate, una biblioteca externa.
+
+Instalación:
+
+pip install tabulate
+
+Código:
+from tabulate import tabulate
+
+print(tabulate(tabla, headers="keys", tablefmt="grid"))
+
+Resultado:
+
+Tabla de registros
+
+Fecha
+
+
+Hora
+
+
+Nivel
+
+
+Mensaje
+
+2026-12-23
+
+
+02:31:15
+
+
+DEBUG
+
+
+Iniciando bot
+
+2026-12-23
+
+
+02:31:20
+
+
+INFO
+
+
+Conectando a base de datos
+
+2026-12-23
+
+
+02:31:25
+
+
+ERROR
+
+
+Error de conexion
+
+2026-12-23
+
+
+02:32:00
+
+
+WARN
+
+
+Reintentando conexion
+
+2026-12-23
+
+
+02:32:10
+
+
+FATAL
+
+
+Bot detenido
