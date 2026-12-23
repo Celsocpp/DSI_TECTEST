@@ -15,16 +15,19 @@ Debajo del mensaje, fuera del límite de líneas, responde en tres líneas: qué
 3a. Urgente-Recupera bot Elite
       Solicito apoyo en la operabilidad del servidor analizar los consumos de la ram, recuperar conexiones con la base de datos y evaluar posible aumento de ram lo mas pronto para recuperar la operabilidad del bot Elite y evitar otras posibles caidas.
       
-      El consumo de la ram termina causando la caida del bot y luego de esto el bot no logra conectarse a la base de datos afectando operaciones indispensables.
+      El consumo de la ram termina causando la caida del bot y luego de esto el bot no logra conectarse a la base de datos afectando 
+      operaciones indispensables.
       
       Por favor confirmar si es posible realizar operaciones de recuperacion y su tiempo estimado.
 
 3b. Buenos dias personal de facturacion.
       Nos encontramos solucionando un incidente que afecta la radicacion de facturas. Nuestro equipo de tecnico esta trabajando en la recuperacion del servicio.
 
-      Entendemos el impacto de esta operacion y sabemos que su equipo esta a la espera. Este servicio tiene alta escala de prioridad.
+      Entendemos el impacto de esta operacion y sabemos que su equipo esta a la espera. 
+      Este servicio tiene alta escala de prioridad.
 
-      Trabajamos en la recuperación y verificion del estado de las facturas pendientes para evitar pérdidas de información o reprocesos innecesarios.
+      Trabajamos en la recuperación y verificion del estado de las facturas pendientes para evitar 
+      pérdidas de información o reprocesos innecesarios.
 
       Les tendremos informados de los avances de la solucion del incidente.
 
