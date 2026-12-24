@@ -48,4 +48,11 @@ for registro in tabla:
         )
          and int(registro["mensajes_listos"]) > 100)
     ):
-        print(registro)
+        print(f"\nCola: {registro['cola']}")
+        print(f"{registro['mensajes_listos']} mensajes listos")
+        print(f"{registro['sin_confirmar']} sin confirmar")
+        print(f"{registro['consumidores']} consumidores")
+        print(f"{registro['edad_mensaje_mas_antiguo']} mensaje mas antiguo")
+
+    else:
+        print("No se encontraron registros.")
