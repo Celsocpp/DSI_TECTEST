@@ -33,12 +33,10 @@ Mensaje: [supervisor] Maximo de reintentos alcanzado. Deteniendo bot_radicacion_
 #####
 Salida de listqq
 Antigua
-python listqq.py ./Anexos/Anexo_C_colas.txt
 {'cola': 'q.radicacion.eps', 'mensajes_listos': '1030', 'sin_confirmar': '0', 'consumidores': '0', 'edad_mensaje_mas_antiguo': '2 dias 9 horas'}
 {'cola': 'q.facturacion.electronica.dlq', 'mensajes_listos': '3200', 'sin_confirmar': '0', 'consumidores': '0', 'edad_mensaje_mas_antiguo': '4 dias 2 horas'}
 {'cola': 'q.informes.internos.dlq', 'mensajes_listos': '18', 'sin_confirmar': '0', 'consumidores': '0', 'edad_mensaje_mas_antiguo': '5 dias 1 hora'}
 
-python listqq.py ./Anexos/Anexo_C_colas.txt
 
 Nueva
 Cola: q.radicacion.eps
@@ -64,7 +62,6 @@ Cola: q.informes.internos.dlq
 
 
 Salida de ejecuciones.py
-python ejecuciones.py ./Anexos/Anexo_B_ejecuciones.csv
 
 Los siguientes son los bots cuya duración promedio del último día sube más de 50% frente al promedio de sus primeros tres días:
 

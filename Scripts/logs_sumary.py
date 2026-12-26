@@ -1,8 +1,9 @@
-import re
 import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from enmascarar import enmascarar
 
 if len(sys.argv) != 2:
     print("Uso: python main.py <archivo.log>")
@@ -10,28 +11,26 @@ if len(sys.argv) != 2:
 
 ruta = Path(sys.argv[1])
 
-def enmascarar(mensaje):
-    patrones = [
+#Saco la funcion para pruebas
+#def enmascarar(mensaje):
+#    patrones = [
 
-        (r'(?i)(paciente_id=)(\S+)', 1, 2),
-        (r'(?i)(nombre=")([^"]*)(")', 1, 2),
-        (r'(?i)(dx=)(\S+)', 1, 2),
-        (r'(?i)(valor=)(\S+)', 1, 2),
-    ]
+#        (r'(?i)(paciente_id=)(\S+)'),
+#        (r'(?i)(nombre=")([^"]*)(")'),
+#        (r'(?i)(dx=)(.*?)(?=\s+\w+=|$)'),
+#        (r'(?i)(valor=)(\S+)'),
+#    ]
 
 
-    for patron, grupo1, grupo2 in patrones:
-        mensaje = re.sub(
-            patron,
-            lambda m: (
-                m.group(grupo1)
-                + '*' * len(m.group(grupo2))
-                + (m.group(3) if m.lastindex == 3 else '')
-            ),
-            mensaje
-        )
+#    for patron in patrones:
+#        mensaje = re.sub(
+#            patron,
+#            lambda m: '*' * len(m.group()),
+#           mensaje
+#        )
 
-    return mensaje
+#    return mensaje
+
 
 tabla = []
 primer_registro = {
